@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova - Tienda de Electrónica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: 0 243 255;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: rgb(0 243 255);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .search-input {
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            width: 420px;
+            box-shadow: 0 0 0 4px rgba(0, 243, 255, 0.3);
+        }
+
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: scale(1.05);
+        }
+
+        .star {
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-950 text-zinc-100">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-zinc-900 border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto">
+            <!-- Top bar -->
+            <div class="bg-zinc-950 py-2 text-xs flex items-center justify-between px-6">
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-1.5 text-emerald-400">
+                        <i class="fas fa-truck"></i>
+                        <span>Envío gratis en compras +$150.000</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 text-zinc-400">
+                    <a href="#" class="hover:text-white transition-colors">Ayuda</a>
+                    <a href="#" class="hover:text-white transition-colors">Mi cuenta</a>
+                </div>
+            </div>
+            
+            <!-- Main navbar -->
+            <div class="px-6 py-5 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-cyan-500 rounded-2xl flex items-center justify-center text-2xl shadow-inner">
+                        <i class="fas fa-bolt text-white"></i>
+                    </div>
+                    <div>
+                        <span class="logo-font text-3xl font-semibold tracking-tighter text-white">TECH</span>
+                        <span class="logo-font text-3xl font-semibold tracking-tighter text-cyan-400">NOVA</span>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="hidden md:flex flex-1 max-w-xl mx-8">
+                    <div class="relative w-full">
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            placeholder="Buscar smartphones, laptops, audífonos..." 
+                            class="search-input bg-zinc-800 border border-zinc-700 focus:border-cyan-400 text-sm rounded-3xl py-4 px-6 w-full outline-none text-zinc-100 placeholder-zinc-500">
+                        <button onclick="fakeSearch()" 
+                                class="absolute right-4 top-1/2 -translate-y-1/2 bg-cyan-500 hover:bg-cyan-400 transition-colors text-black px-6 py-2 rounded-3xl font-medium flex items-center gap-2">
+                            <i class="fas fa-search"></i>
+                            <span class="hidden sm:inline">Buscar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-8">
+                    <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                        <a href="#" class="nav-link text-zinc-300 hover:text-white">Inicio</a>
+                        <a href="#" class="nav-link text-zinc-300 hover:text-white">Categorías</a>
+                        <a href="#" class="nav-link text-zinc-300 hover:text-white">Ofertas</a>
+                        <a href="#" class="nav-link text-zinc-300 hover:text-white">Novedades</a>
+                    </nav>
+                    
+                    <div class="flex items-center gap-6">
+                        <!-- Cart -->
+                        <button onclick="toggleCart()" class="relative hover:text-cyan-400 transition-colors">
+                            <i class="fas fa-shopping-cart text-2xl"></i>
+                            <span id="cart-count" 
+                                  class="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] font-mono w-5 h-5 flex items-center justify-center rounded-full">3</span>
+                        </button>
+                        
+                        <!-- Account -->
+                        <button class="hover:text-cyan-400 transition-colors">
+                            <i class="fas fa-user text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile search -->
+        <div class="md:hidden px-6 pb-6">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    placeholder="Buscar productos..." 
+                    class="search-input bg-zinc-800 border border-zinc-700 focus:border-cyan-400 text-sm rounded-3xl py-4 px-6 w-full outline-none">
+                <button class="absolute right-5 top-1/2 -translate-y-1/2 bg-cyan-500 text-black p-2.5 rounded-2xl">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="hero-bg h-screen flex items-center relative">
+        <div class="max-w-7xl mx-auto px-6 text-center md:text-left">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-2 rounded-3xl mb-6 text-sm">
+                    <span class="px-3 py-1 bg-emerald-400 text-black font-semibold rounded-3xl text-xs">BLACK FRIDAY</span>
+                    <span class="text-white">Hasta 50% OFF en tecnología</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold tracking-tighter leading-none mb-4 logo-font">
+                    EL FUTURO<br>ESTÁ AQUÍ
+                </h1>
+                <p class="text-xl text-zinc-300 mb-10">
+                    Los mejores dispositivos electrónicos al mejor precio. 
+                    Envío gratis y garantía extendida.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <button onclick="scrollToProducts()" 
+                            class="bg-white text-black hover:bg-zinc-100 transition-colors px-10 py-5 rounded-3xl font-semibold text-lg flex items-center justify-center gap-3">
+                        <span>Ver productos</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button onclick="fakeOfferClick()"
+                            class="border border-white/70 hover:bg-white/10 transition-colors px-10 py-5 rounded-3xl font-medium text-lg">
+                        Ver ofertas del mes
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-8 mt-16 text-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-2xl bg-white/10 flex items-center justify-center">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <div class="font-medium">Garantía 2 años</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-2xl bg-white/10 flex items-center justify-center">
+                            <i class="fas fa-sync"></i>
+                        </div>
+                        <div>
+                            <div class="font-medium">Devolución 30 días</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating badges -->
+        <div class="hidden lg:block absolute bottom-12 right-12 bg-zinc-900/80 backdrop-blur-xl border border-zinc-700 rounded-3xl p-6 max-w-xs">
+            <div class="flex items-center gap-4">
+                <img src="https://picsum.photos/id/201/80/80" alt="Producto" 
+                     class="w-16 h-16 object-cover rounded-2xl">
+                <div>
+                    <div class="text-emerald-400 text-xs font-medium">MÁS VENDIDO</div>
+                    <div class="font-semibold">Samsung Galaxy S24 Ultra</div>
+                    <div class="text-cyan-400 text-2xl font-bold">$1.299.999</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 flex flex-col items-center">
+            <div class="text-xs tracking-widest mb-2 text-zinc-400">SCROLL PARA EXPLORAR</div>
+            <div class="w-6 h-10 border border-zinc-400 rounded-3xl flex items-center justify-center">
+                <div class="w-1 h-3 bg-zinc-400 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS DESTACADAS -->
+    <section class="py-16 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-end justify-between mb-10">
+                <div>
+                    <span class="px-4 py-1.5 text-xs font-medium tracking-widest bg-cyan-900 text-cyan-300 rounded-3xl">EXPLORA</span>
+                    <h2 class="text-4xl font-semibold mt-3">Categorías populares</h2>
+                </div>
+                <a href="#" class="text-cyan-400 hover:text-cyan-300 flex items-center gap-2 text-sm font-medium">
+                    Ver todas <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <!-- Category 1 -->
+                <div onclick="filterByCategory(this)" class="category-card bg-zinc-800 hover:bg-zinc-700 border border-transparent hover:border-cyan-400 rounded-3xl p-6 cursor-pointer text-center">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center text-4xl mb-5">
+                        📱
+                    </div>
+                    <h3 class="font-semibold">Smartphones</h3>
+                    <p class="text-xs text-zinc-400 mt-1">120 productos</p>
+                </div>
+                
+                <!-- Category 2 -->
+                <div onclick="filterByCategory(this)" class="category-card bg-zinc-800 hover:bg-zinc-700 border border-transparent hover:border-cyan-400 rounded-3xl p-6 cursor-pointer text-center">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-amber-500 to-orange-400 rounded-2xl flex items-center justify-center text-4xl mb-5">
+                        💻
+                    </div>
+                    <h3 class="font-semibold">Laptops</h3>
+                    <p class="text-xs text-zinc-400 mt-1">85 productos</p>
+                </div>
+                
+                <!-- Category 3 -->
+                <div onclick="filterByCategory(this)" class="category-card bg-zinc-800 hover:bg-zinc-700 border border-transparent hover:border-cyan-400 rounded-3xl p-6 cursor-pointer text-center">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-purple-500 to-violet-400 rounded-2xl flex items-center justify-center text-4xl mb-5">
+                        🎧
+                    </div>
+                    <h3 class="font-semibold">Audio</h3>
+                    <p class="text-xs text-zinc-400 mt-1">210 productos</p>
+                </div>
+                
+                <!-- Category 4 -->
+                <div onclick="filterByCategory(this)" class="category-card bg-zinc-800 hover:bg-zinc-700 border border-transparent hover:border-cyan-400 rounded-3xl p-6 cursor-pointer text-center">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-emerald-500 to-teal-400 rounded-2xl flex items-center justify-center text-4xl mb-5">
+                        ⌚
+                    </div>
+                    <h3 class="font-semibold">Wearables</h3>
+                    <p class="text-xs text-zinc-400 mt-1">95 productos</p>
+                </div>
+                
+                <!-- Category 5 -->
+                <div onclick="filterByCategory(this)" class="category-card bg-zinc-800 hover:bg-zinc-700 border border-transparent hover:border-cyan-400 rounded-3xl p-6 cursor-pointer text-center">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-rose-500 to-pink-400 rounded-2xl flex items-center justify-center text-4xl mb-5">
+                        🖥️
+                    </div>
+                    <h3 class="font-semibold">Monitores</h3>
+                    <p class="text-xs text-zinc-400 mt-1">67 productos</p>
+                </div>
+                
+                <!-- Category 6 -->
+                <div onclick="filterByCategory(this)" class="category-card bg-zinc-800 hover:bg-zinc-700 border border-transparent hover:border-cyan-400 rounded-3xl p-6 cursor-pointer text-center">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-sky-500 to-blue-400 rounded-2xl flex items-center justify-center text-4xl mb-5">
+                        ⌨️
+                    </div>
+                    <h3 class="font-semibold">Accesorios</h3>
+                    <p class="text-xs text-zinc-400 mt-1">340 productos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section id="products-section" class="py-20 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between mb-12">
+                <h2 class="text-4xl font-semibold">Nuestros productos</h2>
+                <div class="flex items-center gap-3 text-sm">
+                    <button onclick="filterProducts('all')" 
+                            class="active-filter px-6 py-3 bg-white text-black rounded-3xl font-medium">Todos</button>
+                    <button onclick="filterProducts('phone')" 
+                            class="px-6 py-3 hover:bg-zinc-800 transition-colors rounded-3xl">Celulares</button>
+                    <button onclick="filterProducts('laptop')" 
+                            class="px-6 py-3 hover:bg-zinc-800 transition-colors rounded-3xl">Laptops</button>
+                </div>
+            </div>
+            
+            <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Products will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- MÁS VENDIDOS -->
+    <section class="py-20 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-baseline mb-10">
+                <div class="flex items-center gap-4">
+                    <i class="fas fa-fire text-orange-400 text-3xl"></i>
+                    <h2 class="text-4xl font-semibold">Más vendidos</h2>
+                </div>
+                <a href="#" class="text-cyan-400 flex items-center gap-2">Ver ranking completo <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div id="bestsellers-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="py-20 bg-zinc-950 border-t border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-center text-4xl font-semibold mb-16">Lo que dicen nuestros clientes</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-zinc-900 p-8 rounded-3xl">
+                    <div class="flex gap-1 mb-6">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                    <p class="italic text-zinc-300">"El mejor lugar para comprar tecnología. Recibí mi MacBook en 48 horas y funciona perfecto."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Carlos Mendoza</div>
+                            <div class="text-xs text-zinc-500">Buenos Aires</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-zinc-900 p-8 rounded-3xl">
+                    <div class="flex gap-1 mb-6">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                    <p class="italic text-zinc-300">"Los AirPods Max que compré suenan increíble y el precio fue imbatible."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Valentina Ruiz</div>
+                            <div class="text-xs text-zinc-500">Córdoba</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-zinc-900 p-8 rounded-3xl">
+                    <div class="flex gap-1 mb-6">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star text-zinc-600"></i>
+                    </div>
+                    <p class="italic text-zinc-300">"Excelente servicio. Mi smartwatch llegó rápido y el soporte técnico es muy bueno."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Diego Morales</div>
+                            <div class="text-xs text-zinc-500">Rosario</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-y-16">
+            <!-- Col 1 -->
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-9 h-9 bg-cyan-500 rounded-2xl flex items-center justify-center text-3xl">
+                        <i class="fas fa-bolt text-black"></i>
+                    </div>
+                    <span class="logo-font text-4xl font-semibold">TECH<span class="text-cyan-400">NOVA</span></span>
+                </div>
+                <p class="max-w-xs text-zinc-400">
+                    Tu tienda de confianza para tecnología de vanguardia. 
+                    Calidad, innovación y precios competitivos.
+                </p>
+                <div class="flex gap-5 mt-8">
+                    <a href="#" class="text-2xl hover:text-cyan-400 transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-2xl hover:text-cyan-400 transition-colors"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="text-2xl hover:text-cyan-400 transition-colors"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" class="text-2xl hover:text-cyan-400 transition-colors"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <!-- Col 2 -->
+            <div class="md:col-span-2">
+                <h4 class="font-semibold mb-6">Tienda</h4>
+                <div class="space-y-4 text-sm text-zinc-400">
+                    <div><a href="#" class="hover:text-white">Ofertas</a></div>
+                    <div><a href="#" class="hover:text-white">Novedades</a></div>
+                    <div><a href="#" class="hover:text-white">Celulares</a></div>
+                    <div><a href="#" class="hover:text-white">Computadoras</a></div>
+                </div>
+            </div>
+            
+            <!-- Col 3 -->
+            <div class="md:col-span-2">
+                <h4 class="font-semibold mb-6">Soporte</h4>
+                <div class="space-y-4 text-sm text-zinc-400">
+                    <div><a href="#" class="hover:text-white">Centro de ayuda</a></div>
+                    <div><a href="#" class="hover:text-white">Garantía</a></div>
+                    <div><a href="#" class="hover:text-white">Envíos</a></div>
+                    <div><a href="#" class="hover:text-white">Contactanos</a></div>
+                </div>
+            </div>
+            
+            <!-- Col 4 -->
+            <div class="md:col-span-3">
+                <h4 class="font-semibold mb-6">Newsletter</h4>
+                <p class="text-sm text-zinc-400 mb-6">Recibe ofertas exclusivas y novedades directamente en tu correo.</p>
+                <div class="flex">
+                    <input type="email" placeholder="tu@email.com" 
+                           class="bg-zinc-900 border border-zinc-700 focus:border-cyan-400 rounded-l-3xl px-6 py-4 text-sm flex-1 outline-none">
+                    <button onclick="subscribeNewsletter()" 
+                            class="bg-cyan-400 hover:bg-cyan-300 transition-colors text-black font-medium px-8 rounded-r-3xl">Suscribirme</button>
+                </div>
+                <div class="mt-8 text-xs text-zinc-500">
+                    © 2026 TechNova. Todos los derechos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MINI CART MODAL -->
+    <div id="cart-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] flex items-end md:items-center justify-center">
+        <div class="bg-zinc-900 w-full max-w-md md:rounded-3xl rounded-t-3xl overflow-hidden">
+            <div class="p-6 border-b border-zinc-700 flex justify-between items-center">
+                <h3 class="font-semibold text-xl">Tu carrito (3)</h3>
+                <button onclick="toggleCart()" class="text-2xl leading-none">×</button>
+            </div>
+            
+            <div class="p-6 space-y-6 max-h-[420px] overflow-auto">
+                <!-- Example items -->
+                <div class="flex gap-4">
+                    <img src="https://picsum.photos/id/201/80/80" class="w-20 h-20 object-cover rounded-2xl" alt="">
+                    <div class="flex-1">
+                        <div class="font-medium">Galaxy S24 Ultra</div>
+                        <div class="text-emerald-400">$1.299.999</div>
+                        <div class="text-xs text-zinc-400">1 unidad</div>
+                    </div>
+                    <button class="text-rose-400 hover:text-rose-500">Eliminar</button>
+                </div>
+            </div>
+            
+            <div class="p-6 border-t border-zinc-700">
+                <div class="flex justify-between text-lg mb-6">
+                    <span>Total</span>
+                    <span class="font-semibold">$2.458.997</span>
+                </div>
+                <button onclick="checkout()" 
+                        class="w-full bg-white text-black py-6 rounded-3xl font-semibold text-lg active:scale-95 transition-transform">
+                    Finalizar compra
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already loaded
+        
+        function initializeTailwind() {
+            // Already configured via CDN
+        }
+        
+        // Sample products
+        const products = [
+            {
+                id: 1,
+                name: "iPhone 16 Pro",
+                price: "1.499.999",
+                category: "phone",
+                img: "https://picsum.photos/id/201/400/320",
+                rating: 5,
+                desc: "El smartphone más avanzado de Apple"
+            },
+            {
+                id: 2,
+                name: "Samsung Galaxy S24 Ultra",
+                price: "1.299.999",
+                category: "phone",
+                img: "https://picsum.photos/id/180/400/320",
+                rating: 5,
+                desc: "Potencia y cámara profesional"
+            },
+            {
+                id: 3,
+                name: "MacBook Pro M3",
+                price: "2.899.999",
+                category: "laptop",
+                img: "https://picsum.photos/id/251/400/320",
+                rating: 5,
+                desc: "Rendimiento profesional"
+            },
+            {
+                id: 4,
+                name: "Dell XPS 14",
+                price: "1.899.999",
+                category: "laptop",
+                img: "https://picsum.photos/id/201/400/320",
+                rating: 4,
+                desc: "Pantalla OLED increíble"
+            },
+            {
+                id: 5,
+                name: "Sony WH-1000XM5",
+                price: "429.999",
+                category: "audio",
+                img: "https://picsum.photos/id/367/400/320",
+                rating: 5,
+                desc: "Cancelación de ruido líder"
+            },
+            {
+                id: 6,
+                name: "Apple AirPods Max",
+                price: "899.999",
+                category: "audio",
+                img: "https://picsum.photos/id/133/400/320",
+                rating: 4,
+                desc: "Audio premium de Apple"
+            },
+            {
+                id: 7,
+                name: "Apple Watch Ultra 2",
+                price: "799.999",
+                category: "wearable",
+                img: "https://picsum.photos/id/201/400/320",
+                rating: 5,
+                desc: "El reloj definitivo"
+            },
+            {
+                id: 8,
+                name: "Samsung Galaxy Watch 7",
+                price: "449.999",
+                category: "wearable",
+                img: "https://picsum.photos/id/180/400/320",
+                rating: 4,
+                desc: "Salud y deporte"
+            },
+            {
+                id: 9,
+                name: "iPad Pro 13\" M4",
+                price: "1.599.999",
+                category: "tablet",
+                img: "https://picsum.photos/id/251/400/320",
+                rating: 5,
+                desc: "Potencia de laptop"
+            },
+            {
+                id: 10,
+                name: "LG UltraGear 27\"",
+                price: "549.999",
+                category: "monitor",
+                img: "https://picsum.photos/id/367/400/320",
+                rating: 5,
+                desc: "Gaming 240Hz"
+            },
+            {
+                id: 11,
+                name: "Keychron Q1 Pro",
+                price: "249.999",
+                category: "accessory",
+                img: "https://picsum.photos/id/133/400/320",
+                rating: 4,
+                desc: "Teclado mecánico premium"
+            },
+            {
+                id: 12,
+                name: "Logitech MX Master 3S",
+                price: "129.999",
+                category: "accessory",
+                img: "https://picsum.photos/id/201/400/320",
+                rating: 5,
+                desc: "Ratón ergonómico"
+            }
+        ]
+        
+        function createProductCard(product) {
+            const div = document.createElement('div')
+            div.className = `product-card bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden group`
+            div.innerHTML = `
+                <div class="relative">
+                    <img src="${product.img}" alt="${product.name}" 
+                         class="w-full h-56 object-cover transition-transform group-hover:scale-105">
+                    <div class="absolute top-4 right-4 bg-black/70 text-xs px-3 py-1 rounded-3xl backdrop-blur">
+                        ${product.rating} ★
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="font-semibold text-lg leading-tight mb-1">${product.name}</div>
+                    <div class="text-zinc-400 text-sm mb-4 line-clamp-2">${product.desc}</div>
+                    <div class="flex items-end justify-between">
+                        <div>
+                            <span class="text-3xl font-semibold">$${product.price}</span>
+                        </div>
+                        <button onclick="addToCart(${product.id}); event.stopImmediatePropagation()" 
+                                class="bg-cyan-400 hover:bg-cyan-300 transition-colors text-black px-7 py-3.5 rounded-3xl text-sm font-semibold flex items-center gap-2">
+                            <i class="fas fa-cart-plus"></i>
+                            <span>Comprar</span>
+                        </button>
+                    </div>
+                </div>
+            `
+            return div
+        }
+        
+        function renderProducts(filteredProducts) {
+            const container = document.getElementById('products-grid')
+            container.innerHTML = ''
+            
+            filteredProducts.forEach(product => {
+                container.appendChild(createProductCard(product))
+            })
+        }
+        
+        function filterProducts(category) {
+            let filtered = products
+            
+            if (category !== 'all') {
+                filtered = products.filter(p => p.category === category)
+            }
+            
+            renderProducts(filtered)
+        }
+        
+        function renderBestsellers() {
+            const container = document.getElementById('bestsellers-grid')
+            container.innerHTML = ''
+            
+            // First 5 products
+            products.slice(0, 5).forEach(product => {
+                const div = document.createElement('div')
+                div.className = `bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden product-card`
+                div.innerHTML = `
+                    <img src="${product.img}" class="w-full h-44 object-cover" alt="">
+                    <div class="p-5">
+                        <div class="text-sm font-medium">${product.name}</div>
+                        <div class="text-cyan-400 text-xl font-bold mt-1">$${product.price}</div>
+                        <button onclick="addToCart(${product.id}); event.stopImmediatePropagation()" 
+                                class="mt-4 w-full text-xs py-3 border border-zinc-700 hover:border-cyan-400 transition-colors rounded-3xl">
+                            AÑADIR AL CARRITO
+                        </button>
+                    </div>
+                `
+                container.appendChild(div)
+            })
+        }
+        
+        // Fake interactions
+        function fakeSearch() {
+            const input = document.getElementById('search-input')
+            if (input.value.trim() !== '') {
+                alert('🔎 Buscando: ' + input.value + '\n\n(Esto es solo una maqueta visual)')
+                input.value = ''
+            }
+        }
+        
+        function addToCart(id) {
+            const countEl = document.getElementById('cart-count')
+            let count = parseInt(countEl.textContent)
+            count++
+            countEl.textContent = count
+            countEl.classList.add('animate-ping')
+            setTimeout(() => countEl.classList.remove('animate-ping'), 600)
+            
+            // Toast
+            showToast('Producto añadido al carrito ✓')
+        }
+        
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal')
+            modal.classList.toggle('hidden')
+        }
+        
+        function checkout() {
+            alert('✅ ¡Compra simulada exitosamente!\n\nGracias por elegir TechNova.')
+            toggleCart()
+        }
+        
+        function showToast(message) {
+            const toast = document.createElement('div')
+            toast.style.position = 'fixed'
+            toast.style.bottom = '30px'
+            toast.style.left = '50%'
+            toast.style.transform = 'translateX(-50%)'
+            toast.style.backgroundColor = '#22d3ee'
+            toast.style.color = '#111827'
+            toast.style.padding = '16px 28px'
+            toast.style.borderRadius = '9999px'
+            toast.style.fontWeight = '600'
+            toast.style.boxShadow = '0 10px 15px -3px rgb(0 0 0)'
+            toast.style.zIndex = '9999'
+            toast.style.whiteSpace = 'nowrap'
+            toast.textContent = message
+            document.body.appendChild(toast)
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.4s ease'
+                toast.style.opacity = '0'
+                toast.style.transform = 'translateX(-50%) translateY(20px)'
+                setTimeout(() => toast.remove(), 400)
+            }, 2500)
+        }
+        
+        function scrollToProducts() {
+            document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' })
+        }
+        
+        function fakeOfferClick() {
+            alert('🎉 ¡Ofertas activadas!\n\nEn esta maqueta, puedes explorar todos los productos.')
+        }
+        
+        function filterByCategory(el) {
+            // Simple visual feedback
+            document.querySelectorAll('.category-card').forEach(c => {
+                c.style.borderColor = 'transparent'
+            })
+            el.style.borderColor = '#22d3ee'
+            
+            setTimeout(() => {
+                scrollToProducts()
+            }, 300)
+        }
+        
+        function subscribeNewsletter() {
+            alert('🎉 ¡Gracias por suscribirte!\nRecibirás las mejores ofertas en tu correo.')
+        }
+        
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "/" && document.getElementById('search-input')) {
+                e.preventDefault()
+                document.getElementById('search-input').focus()
+            }
+        })
+        
+        // Initialize everything
+        window.onload = function() {
+            renderProducts(products)
+            renderBestsellers()
+            
+            // Make search input interactive
+            const searchInput = document.getElementById('search-input')
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        fakeSearch()
+                    }
+                })
+            }
+            
+            console.log('%c✅ TechNova Maqueta cargada correctamente', 'color:#22d3ee; font-family:monospace')
+        }
+    </script>
+</body>
+</html>
